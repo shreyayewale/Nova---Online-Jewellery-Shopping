@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    
+        <h1 style="color:rgb(128, 128, 68); text-align:center; margin-top:40px;">
+    Your Cart
+</h1>
+
+<div id="cart-container" class="product-grid"></div>
+
+<div class="total-box">
+    <span>Total Bill:</span>
+    <span id="total-bill">₹0</span>
+</div>
+
+<div style="text-align:center;">
+    <button type="button" onclick="buyNow()" id="buy-now" class="btn-add" style="width:auto; padding:12px 25px;">
+    Buy Now
+</button>
+</div>
+    
+
+    <div id="footer"></div>
+
+    <script src="AddToCart.js"></script>
+    <script src="main.js"></script>
+    
+</body>
+</html>

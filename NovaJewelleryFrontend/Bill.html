@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* BILL BOX - BIGGER + STYLED */
+#bill-box {
+    margin: 50px auto;
+    width: 520px;
+    min-height: 500px;              
+    padding: 30px;
+    border-radius: 15px;
+
+    background: linear-gradient(145deg, #ffffff, #f5f5f5);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* HEADER STYLE */
+h1 {
+    margin-top: 30px;
+    font-size: 34px;
+    letter-spacing: 1px;
+}
+
+/* USER INFO */
+#bill-box p {
+    margin: 12px 0;
+    font-size: 18px;
+}
+
+/* LABEL BOLD */
+#bill-box b {
+    color: #555;
+}
+
+/* VALUES */
+#bill-box span {
+    font-weight: 600;
+    color: #222;
+}
+
+/* ITEMS */
+#items p {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    background: #fafafa;
+    
+    font-size: 16px;
+}
+
+/* TOTAL */
+#total {
+    font-size: 26px;
+    font-weight: bold;
+    color: green;
+}
+
+/* HR STYLE */
+#bill-box hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+/* HOVER EFFECT (SUBTLE) */
+#bill-box:hover {
+    transform: scale(1.01);
+    
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    #bill-box {
+        width: 90%;
+        min-height: auto;
+    }
+}
+    </style>
+    
+</head>
+<body>
+
+    <div id="navbar"></div>
+
+    <h1 style="text-align:center; color:olive;">Your Bill</h1>
+
+
+
+<div id="bill-box" style="border:1px solid black; padding:20px; width:500px;">
+
+    <p><b>Order ID:</b> <span id="orderId"></span></p>
+    <p><b>User Name:</b> <span id="userName"></span></p>
+    <p><b>Date:</b> <span id="date"></span></p>
+
+    <hr>
+
+    <div id="items"></div>
+
+    <hr>
+
+    <p><b>Total Amount:</b> ₹ <span id="total"></span></p>
+
+</div>
+
+<div id="footer"></div>
+
+<script src="Bill.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

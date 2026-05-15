@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NOVA Jewellery Admin</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body {
+    background: #f4f7fc;
+    font-family: Arial;
+    margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(to right, #ffffff, #ffe6f0);
+    border-bottom: 5px solid hotpink;
+    height: 90px;
+    font-weight: bold;
+    color: rgb(235, 14, 150);
+    font-size: 24px;
+    position: relative;
+}
+
+.logo {
+    position: absolute;
+    left: 20px;
+}
+.logo img { height: 70px; }
+
+/* BUTTON AREA */
+.btn-area {
+    margin: 25px;
+    text-align: center;
+}
+
+.btn-area button {
+    margin: 10px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    background: olive;
+    color: white;
+}
+
+/* CONTAINER */
+.container-box {
+    width: 90%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    margin-top: 10px;
+}
+
+th {
+    background: paleturquoise;
+    padding: 10px;
+}
+
+/* FORM UI IMPROVED */
+#formBox {
+    width: 40%;
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(to right, #ffffff, #fff5f9);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+#formBox input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.category-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+#addBtn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: linear-gradient(to right, olive, darkgreen);
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#addBtn:hover {
+    transform: scale(1.05);
+}
+
+.hide { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo"><img src="images/NOVAlogo.png"></div>
+    NOVA JEWELLERY ADMIN DASHBOARD
+</div>
+
+<div class="btn-area">
+    <button id="btnUsers">Users</button>
+    <button id="btnProducts">Products</button>
+    <button id="btnAdd">Add Product</button>
+    <button id="btnBills">View Bills</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- USERS -->
+<div class="container-box hide" id="usersBox">
+    <h3>Users</h3>
+    <table class="userTable"></table>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container-box hide" id="productsBox">
+    <h3>Products</h3>
+    <table class="productTable"></table>
+</div>
+
+<!-- FORM -->
+<div class="container-box hide" id="formBox">
+
+    <h3>Add Product</h3>
+
+    <input type="text" id="name" placeholder="Product Name">
+    <input type="text" id="desc" placeholder="Description">
+    <input type="number" id="price" placeholder="Price">
+
+    <!-- IMAGE -->
+    <input type="file" id="imageFile">
+
+    <input type="number" id="qty" placeholder="Quantity">
+
+    <label><b>Category:</b></label>
+    <div class="category-row">
+        <label><input type="radio" name="cat" value="1">Bracelet</label>
+        <label><input type="radio" name="cat" value="2">Necklace</label>
+        <label><input type="radio" name="cat" value="3">Rings</label>
+    </div>
+
+    <button id="addBtn" onclick="addProduct()">Add Product</button>
+
+</div>
+
+<!-- BILLS -->
+<div class="container-box hide" id="billsBox">
+    <h3>User Bills</h3>
+
+    <select id="userDropdown"></select>
+    <button onclick="loadBills()">Search</button>
+
+    <table id="billTable">
+        <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+        </tr>
+    </table>
+</div>
+
+<script>
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = "Login.html";
+}
+
+$(document).ready(function () {
+    $("#usersBox, #productsBox, #formBox, #billsBox").hide();
+});
+
+
+// USERS
+$("#btnUsers").click(function () {
+    $("#usersBox").show();
+    $("#productsBox, #formBox, #billsBox").hide();
+
+    $.get("http://localhost:51321/api/Auth/GetAllUsers", function (res) {
+        $(".userTable").html(`<tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>`);
+        res.forEach(u => {
+            $(".userTable").append(`
+            <tr>
+            <td>${u.UserId}</td>
+            <td>${u.Name}</td>
+            <td>${u.Email}</td>
+            <td>${u.RoleId}</td>
+            </tr>`);
+        });
+    });
+});
+
+
+// PRODUCTS
+$("#btnProducts").click(function () {
+    $("#productsBox").show();
+    $("#usersBox, #formBox, #billsBox").hide();
+
+    $.get("http://localhost:51321/api/Product/GetAll", function (res) {
+        $(".productTable").html(`
+        <tr><th>ID</th><th>Name</th><th>Price</th><th>Qty</th></tr>`);
+
+        res.forEach(p => {
+            $(".productTable").append(`
+            <tr>
+            <td>${p.ProductId}</td>
+            <td>${p.ProductName}</td>
+            <td>${p.Price}</td>
+            <td>${p.Quantity}</td>
+            </tr>`);
+        });
+    });
+});
+
+
+// SHOW FORM
+$("#btnAdd").click(function () {
+    $("#formBox").show();
+    $("#usersBox, #productsBox, #billsBox").hide();
+});
+
+
+// 🔥 FIXED ADD PRODUCT (WORKING)
+function addProduct() {
+
+    let fileInput = $("#imageFile")[0];
+
+    if (fileInput.files.length === 0) {
+        alert("Select image");
+        return;
+    }
+
+    let selectedCat = $("input[name='cat']:checked").val();
+
+    if (!selectedCat) {
+        alert("Select category");
+        return;
+    }
+
+    let price = parseFloat($("#price").val());
+    let qty = parseInt($("#qty").val());
+
+    if (price <= 0 || qty <= 0) {
+        alert("Invalid price or quantity");
+        return;
+    }
+
+    let formData = new FormData();
+
+    formData.append("ProductName", $("#name").val());
+    formData.append("Description", $("#desc").val());
+    formData.append("Price", price);
+    formData.append("Quantity", qty);
+    formData.append("CategoryId", selectedCat);
+
+    // 🔥 IMAGE FIX
+    formData.append("file", fileInput.files[0]);
+
+    $.ajax({
+        url: "http://localhost:51321/api/Product/AddProduct",
+        type: "POST",
+        data: formData,
+        contentType: false,
+        processData: false,
+
+        success: function () {
+            alert("✅ Product Added Successfully");
+            $("#name, #desc, #price, #qty").val("");
+            $("#imageFile").val("");
+            $("input[name='cat']").prop("checked", false);
+        },
+
+        error: function (err) {
+            console.log(err.responseText);
+            alert("❌ Failed: " + err.responseText);
+        }
+    });
+}
+
+
+// BILLS
+$("#btnBills").click(function () {
+    $("#billsBox").show();
+    $("#usersBox, #productsBox, #formBox").hide();
+    loadUsersForDropdown();
+});
+
+
+function loadUsersForDropdown() {
+    $.get("http://localhost:51321/api/Auth/GetAllUsers", function (res) {
+        $("#userDropdown").html(`<option value="">Select User</option>`);
+        res.forEach(u => {
+            $("#userDropdown").append(`<option value="${u.UserId}">${u.Name}</option>`);
+        });
+    });
+}
+
+function loadBills() {
+
+    let userId = $("#userDropdown").val();
+
+    if (!userId) {
+        alert("Select user");
+        return;
+    }
+
+    $.get("http://localhost:51321/api/Order/GetBillsByUser?userId=" + userId, function (res) {
+
+        $("#billTable").html(`
+        <tr><th>Order ID</th><th>Date</th><th>Total</th></tr>`);
+
+        if (res.length === 0) {
+            $("#billTable").append(`<tr><td colspan="3">No orders</td></tr>`);
+            return;
+        }
+
+        res.forEach(b => {
+            $("#billTable").append(`
+            <tr>
+            <td>${b.OrderId}</td>
+            <td>${b.OrderDate}</td>
+            <td>${b.TotalAmount}</td>
+            </tr>`);
+        });
+    });
+}
+
+</script>
+
+</body>
+</html>

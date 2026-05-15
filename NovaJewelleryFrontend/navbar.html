@@ -1,0 +1,50 @@
+<div class="navbar">
+    
+    <div class="logo">
+        <img src="images/novalogo.png" height="90px">
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="Home.html">Home</a></li>
+
+        <li class="dropdown">
+            <a href="#">Categories</a>
+            <div class="dropdown-menu">
+                <a href="products.html?catId=1">Bracelets</a>
+                <a href="products.html?catId=2">Necklace</a>
+                <a href="products.html?catId=3">Rings</a>
+            </div>
+        </li>
+
+        <li><a href="Aboutus.html">About US</a></li>
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-right">
+
+            <li id="loginBtn">
+                <a href="login.html">Sign in</a>
+            </li>
+
+            <li id="logoutBtn" style="display:none;">
+                <button class="logout-btn" onclick="logoutUser()">Logout</button>
+            </li>
+
+            <li>
+                <a href="AddToCart.html" class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="Profile.html" class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+            </li>
+
+        </div>
+
+    </ul>
+
+</div>
